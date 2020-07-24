@@ -1,0 +1,54 @@
+# example.tfvars
+
+Terraform's `.tfvars` files are used to manage AWS environments. These variable definitions files use the same basic syntax as Terraform language files but consist only of variable name assignments and comments.
+
+To configure your cluster with proper parameters before deployment, set variables for your project in the [example.tfvars](https://github.com/provectus/swiss-army-kube/blob/master/example/example.tfvars) file. It contains variables for all modules in one place, making it easy to set up your configuration quickly and without having to work across multiple separate files for each module.
+
+## Variables
+
+|Name               	|Description                 
+|-----------------------|------------------------------- 
+|`aws_region`           | Name of your AWS region. Regions are physical locations where clusters of Amazon data centers are located. 
+|`aws_private` 	        | Deployment in either private (`true`) or public (`false`) mode.
+|`availability_zones` 	| Unique name of AWS cluster or several clusters. Each group of logical AWS data centers is called the Availability Zone. 
+|`cluster_name`   	| Unique name of your Kubernetes cluster. 
+|`environment`          | Environment name tag for convenient search and identification of objects across your clusters. 
+|`project`        	| Project name tag for convenient search and identification of objects across your clusters. 
+|`mainzoneid`        	| Main Route 53 domain zone ID to let Terraform automatically add NS and SOA records for your root domain. 
+|`domains`        	| Your domain name or an array of domain names with the first being the main Ingress FQDN (Fully Qualified Domain Name) to create Route53 hosting zone and Kubernetes Ingress. 
+|`config_path`        	| Unique path to the Kubernetes configuration file for working with your EKS clusters. The configuration file is located in the `swiss-army-kube/example` directory. 
+|`network`        	| Set a subnet your cluster will work in by providing a number to be used "x" in the 10.X.0.0/16 CIDR template. Normally the default is enough, but you can change it once you have complex installations that require other subnets.  
+|`admin_arns`        	| Provide AWS IAM credentials (`userarn`, `username`, `groups`) of administrators of your Kubernetes cluster. Add as many administrators as you want by adding arrays.
+|`cluster_version`      | Provide a version of your EKS cluster. Swiss Army Kube supports EKS versions 1.14, 1.15, and 1.16. Deployments with Kubeflow requires EKS 1.15.   
+|`cert_manager_email`    | Provide an email to let the cert-manager of your Kubernetes cluster sign up for free [Let’s Encrypt](https://letsencrypt.org/) certificates.
+|`github-auth`      | You can turn on Ingress Github Oauth 2 authorization to limit who can access your private services and validate users via Github. Defaults to `false`. If `true`, provide also `github-client-id`, `github-client-secret`, `cookie-secret`, `github-org`. 
+|`google-auth `     | Set to `true` and fill if the block below you want to use Ingress Google Auth. Defaults to `false`.
+|`elasticDataSize`      | If you use Kibana, provide PersistentVolume storage capacity here.
+|`jenkins_password`     | If you use Jenkins, provide a password here. Uncomment properties below to attach S3 read-only policy for Jenkins IAM roles or add needed policies. 
+|`grafana_password`     | If you use Grafana, provide a password here. Uncomment and fill the block below (`grafana_google_auth`, `grafana_client_id`, `grafana_client_secret`, `grafana_allowed_domains`) to enable Google Auth for Grafana.  
+
+
+## Variables of Worker Nodes (EC2 Instances)
+ 
+Use these variables to set up the type, number, and other parameters of your worker nodes (EC2 instances). You can use the nodes of 4 types:
+1. Common - on-demand EC2 instances (more expensive)
+2. Spot - EC2 instances (less expensive)
+3. CPU - CPU-focused EC2 instances 
+4. GPU - GPU-focused EC2 instances
+
+All nodes of a cluster are labeled with node type (Common, Spot, GPU, CPU). When you deploy an app, you can use Kubernetes tools to specify which group of nodes to deploy this particular app to.
+
+[See all AWS EC2 instance types.](https://aws.amazon.com/ec2/instance-types/)
+
+|Name               	|Description
+|-----------------------|-------------------------------
+|`on_demand_common_max_cluster_size` | Maximum number of nodes in a cluster
+|`on_demand_common_min_cluster_size ` 	| Minimum number of nodes in a cluster 
+|`on_demand_common_desired_capacity` 	| How many nodes will get started 
+|`on_demand_common_instance_type`   	| Amazon EC2 instance types in order of priority
+|`on_demand_common_allocation_strategy`  | Allocation strategy that will define the number of different Common on-demand EC2 instance types in your cluster.  
+|`on_demand_common_base_capacity`        | Percent of EC2 instances of this type in a cluster. Controls how much of the initial cluster capacity is made up of Common on-demand EC2 instances. Set to 0 indicates that you prefer to launch them as a percentage of the total group capacity that is running at any given time.    
+|`on_demand_common_percentage_above_base_capacity `  | Controls the percentage of the add-on to the initial group that is made up of on-demand EC2 Instances versus the percentage that is made up of Spot Instances.
+|`on_demand_common_asg_recreate_on_change`        	| Defaults to true. When true, recreates an ASG group if changes have been made. 
+
+
