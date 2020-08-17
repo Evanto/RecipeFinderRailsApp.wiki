@@ -68,23 +68,23 @@ An installation script for Linux users is to be done. At the moment use official
 
 ## Usage
 
-### **1. Clone this repository (if you haven't done it yet).** 
+### 1. Clone this repository (if you haven't done it yet)
 
 ``` 
 git clone https://github.com/provectus/swiss-army-kube.git
 ``` 
-### **2. Go to the example directory.**
+### 2. Go to the example directory
 
 ``` 
 cd swiss-army-kube/example
 ```  
 The `example` directory contains project structure. You can use it as is or rename it to your project/environment name for convenience. 
 
-**3. Configure your EKS cluster.**
+### 3. Configure your EKS cluster
 
 Edit the `example.tfvars` to set variables according to your project requirements. Check the [example.tfvars](https://github.com/Evanto/qna/wiki/SAK-example.tfvars) documentation to learn more.
 
-**4. Deploy your pre-configured EKS cluster on Amazon with Terraform commands.**
+### 4. Deploy your pre-configured EKS cluster on Amazon with Terraform commands
 
 ``` 
 terraform init
@@ -107,7 +107,7 @@ By default, Terraform tries to find your variables in the file named `terraform.
 
 2. Each time you edit `terraform.tfvars` to set your deployment configuration, run `terraform plan -out plan` to apply it instead of `terraform plan -var-file=example.tfvars -out plan`.  
 
-**5. Configure kubectl to manage your Kubernetes cluster.** 
+### 5. Configure kubectl to manage your Kubernetes cluster
 
 Manage your deployed Kubernetes cluster with kubectl CLI. Make sure that the kubectl version is within one minor version of your cluster's API server:
 ```
@@ -127,7 +127,7 @@ Check that the deployment succeeded by listing currently deployed pods:
 `kubectl get pods`
 
 
-**6. Work with your EKS cluster.**
+### 6. Work with your EKS cluster
 
 #### Teardown and Cleanup
 
