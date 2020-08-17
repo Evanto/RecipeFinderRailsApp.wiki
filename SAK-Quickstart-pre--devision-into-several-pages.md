@@ -68,12 +68,12 @@ An installation script for Linux users is to be done. At the moment use official
 
 ## Usage
 
-**1. Clone this repository (if you haven't done it yet).** 
+### **1. Clone this repository (if you haven't done it yet).** 
 
 ``` 
 git clone https://github.com/provectus/swiss-army-kube.git
 ``` 
-**2. Go to the example directory.**
+### **2. Go to the example directory.**
 
 ``` 
 cd swiss-army-kube/example
