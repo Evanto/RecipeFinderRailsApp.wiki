@@ -1,0 +1,90 @@
+Надо какую то рыбу или спеку. Обязательно описание, пример конфигурации и может ещё что
+
+# Contributing Guide
+
+## What You Can Help With
+
+Currently, we accept contributions to the documentation of modules, specifically README.md files of each module. 
+
+## Getting Started
+
+Swiss Army Kube documentation welcomes improvements from all contributors, new and experienced. Anyone can contribute to the `github.com/provectus/swiss-army-kube` repository in these two ways: 
+1. Open an issue about the documentation
+2. Propose a change with a pull request (PR) 
+
+All you need is being comfortable with GitHub and git.
+
+## Contributing Issues
+
+Find an [issue](https://github.com/provectus/swiss-army-kube/issues) to work on or create your own. If you are a new contributor take a look at issues marked with good first issue.
+
+## Contributing Pull Requests (PRs)
+The step-by-step workflow of contributing a PR is this:
+
+1. Fork this repo 
+2. Clone it to your local machine (`git clone`)  
+3. Create a branch against master (`git checkout -b featurename`) 
+4. Make changes in the branch
+5. Commit your changes (`git commit -am 'Added a feature'`) 
+6. Push your changes to GitHub (`git push origin feature`)  
+7. Open a Pull Request 
+4. Wait for your PR to get reviewed 
+5. Edit the PR to address the feedback (if any) 
+6. See your PR getting merged
+ 
+To fork this repository, click the Fork button in the upper-right area of the screen. This will create a fork - a copy of this repository in your GitHub account.  
+
+Work with the fork. If your changes are larger than a few lines, work from a local fork (install git, create a local clone, and set the upstream). Make any changes you want in your fork. Once you're finished making changes and are ready to send them to us, go to your fork and create a pull request to let us know about it.
+
+Once your pull request is created, a Swiss Army Kube reviewer will take responsibility for providing clear, actionable feedback. Edit your pull request to address the feedback that has been provided to you by our reviewer. Note that you may get feedback from more than one reviewer.  
+
+Once the stream of back and forth of comments and edits of your PR has dried up, and your PR is approved by the reviewer, it gets accepted and merged with this repository. Reviewers do their best to provide feedback and approval in a timely fashion but note that response time can vary based on circumstances.
+
+
+
+
+## Current state of Modules Documentation
+
+Please select a module to contribute:
+
+*  [cicd](https://github.com/provectus/swiss-army-kube/tree/master/modules/cicd)                           (no Readme)
+    + [argo](https://github.com/provectus/swiss-army-kube/tree/master/modules/cicd/argo)                   (no Readme)
+    + [jenkins](https://github.com/provectus/swiss-army-kube/tree/master/modules/cicd/jenkins)             (no Readme)
+*  [ingress](https://github.com/provectus/swiss-army-kube/tree/master/modules/ingress)                     (empty Readme)
+    + [nginx](https://github.com/provectus/swiss-army-kube/tree/master/modules/ingress/nginx)              (has short annotation)
+*   [kubeflow](https://github.com/provectus/swiss-army-kube/tree/master/modules/kubeflow)                  (has short Readme)
+*   **[kubernetes](https://github.com/provectus/swiss-army-kube/tree/master/modules/kubernetes)**          (has short annotation)
+*   [logging](https://github.com/provectus/swiss-army-kube/tree/master/modules/logging)                    (empty Readme)
+    + [efk](https://github.com/provectus/swiss-army-kube/tree/master/modules/logging/efk)                  (empty Readme)
+    + [loki](https://github.com/provectus/swiss-army-kube/tree/master/modules/logging/loki)                (empty Readme)
+*   [monitoring](https://github.com/provectus/swiss-army-kube/tree/master/modules/monitoring)              (empty Readme)
+    + [prometheus](https://github.com/provectus/swiss-army-kube/tree/master/modules/monitoring/prometheus) (no Readme)
+*   **[network](https://github.com/provectus/swiss-army-kube/tree/master/modules/network)**                (empty Readme)
+*   [scaling](https://github.com/provectus/swiss-army-kube/tree/master/modules/scaling)                    (no Readme)
+*   [storage](https://github.com/provectus/swiss-army-kube/tree/master/modules/storage)                    (no Readme)
+    + [efs](https://github.com/provectus/swiss-army-kube/tree/master/modules/storage/efs)                  (empty Readme)
+    + [fsx](https://github.com/provectus/swiss-army-kube/tree/master/modules/storage/fsx)                  (no Readme)
+*  **[system](https://github.com/provectus/swiss-army-kube/tree/master/modules/system)**                   (has short annotation)
+
+## Structure of a Module's README.md File
+
+Approximate structure of a README.md document should be:
+
+* Module Description
+* Implementation
+* Usage
+* Configuration
+* Overrides
+
+You can add subsections to this structure. In some cases, modules won't need some of these sections or require additional ones.   
+
+#### Examples of Contribute docs
+
+* [Terraform](https://www.terraform.io/docs/extend/community/contributing.html)
+* [Kubernetes](https://kubernetes.io/docs/contribute/)
+* [BKPR Components (Modules)](https://github.com/bitnami/kube-prod-runtime/blob/master/docs/components.md#nginx-ingress-controller)
+* []()
+* []()
+* []()
+* []()
+* []()
